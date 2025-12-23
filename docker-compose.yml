@@ -1,0 +1,21 @@
+services:
+  prometheus:
+    image: prom/prometheus:main
+    container_name: prometheus
+    restart: always
+    network_mode: host
+    volumes:
+      - /opt/mdcloud-prometheus/prometheus.yml:/etc/prometheus/prometheus.yml
+
+# 节点导出器
+# services:
+#   node-exporter:
+#     image: prom/node-exporter:master
+#     container_name: node-exporter
+#     restart: always
+#     network_mode: host
+#     pid: host
+#     volumes:
+#       - /:/host:ro,rslave
+#     command:
+#       - --path.rootfs=/host

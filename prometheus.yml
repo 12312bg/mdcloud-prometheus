@@ -1,0 +1,27 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: 'libvirt-exporter01'
+    scrape_interval: 5s
+    static_configs:
+      - targets:
+          - '172.16.1.100:9101'
+
+  - job_name: 'libvirt-exporter02'
+    scrape_interval: 5s
+    static_configs:
+      - targets:
+          - '172.16.1.101:9101'
+
+  - job_name: 'node-exporter01'
+    scrape_interval: 5s
+    static_configs:
+      - targets:
+          - '172.16.1.100:9100'
+
+  - job_name: 'node-exporter02'
+    scrape_interval: 5s
+    static_configs:
+      - targets:
+          - '172.16.1.101:9100'
